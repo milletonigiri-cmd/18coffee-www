@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-08",
- "today": "2026-12-08",
+ "updated": "2026-12-09",
+ "today": "2026-12-09",
  "courses": [
   {
    "id": "C002",
@@ -32,12 +32,6 @@
    "img": "https://lh3.googleusercontent.com/d/1Qdbd4iFbOaBk99fDlkUuKeQZTd9VEtmE=w640",
    "url": "/events?course=C006",
    "sessions": [
-    {
-     "date": "2026-12-08",
-     "time": "13:00",
-     "end": "15:00",
-     "left": 4
-    },
     {
      "date": "2026-12-13",
      "time": "13:00",
