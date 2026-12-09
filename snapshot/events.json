@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-09",
- "today": "2026-12-09",
+ "updated": "2026-12-10",
+ "today": "2026-12-10",
  "courses": [
   {
    "id": "C002",
@@ -56,7 +56,14 @@
    "price": "每人 NT$3,880",
    "img": "https://lh3.googleusercontent.com/d/1m9fhjXmzE9UWe9mcXuJ5I6R9uKkxkQ2p=w640",
    "url": "/events?course=C001",
-   "sessions": []
+   "sessions": [
+    {
+     "date": "2026-12-17",
+     "time": "10:00",
+     "end": "",
+     "left": 8
+    }
+   ]
   },
   {
    "id": "C003",
