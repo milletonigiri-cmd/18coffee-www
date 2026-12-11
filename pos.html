@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<title>B1 POS｜18 Coffee 夥伴專用</title>
+<meta name="theme-color" content="#3C2016">
+<style>
+html,body{margin:0;height:100%;background:#F6EEE3}
+.ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:16px/1.8 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#7A6150;text-align:center}
+.ld b{display:block;font-size:22px;color:#3C2016}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<div class="ld"><div><b>B1 POS</b>夥伴專用，載入中…</div></div>
+<iframe id="app" title="18 Coffee B1 POS"></iframe>
+<script>
+/* 12/10 B1 POS 外框頁：轉到 Apps Script ?page=pos（可帶 t＝LINE 後台登入碼） */
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbwA8NR-gMpWQfjRnw9BbLWUyhiQqHfztBcmWNEcRsAfQ8T5FY7lIBgv0KBJswatvRa7/exec';
+  var q = new URLSearchParams(location.search);
+  q.set('page', 'pos');
+  document.getElementById('app').src = EXEC + '?' + q.toString();
+})();
+</script>
+</body>
+</html>
