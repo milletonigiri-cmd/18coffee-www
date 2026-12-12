@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12",
- "today": "2026-12-12",
+ "updated": "2026-12-13",
+ "today": "2026-12-13",
  "courses": [
   {
    "id": "C002",
@@ -12,14 +12,7 @@
    "price": "大人 NT$1,580｜小孩(12歲以下) NT$1,380",
    "img": "https://lh3.googleusercontent.com/d/1COw3T1n_IF1eCbII6nnIsFmxxuOD3MxD=w640",
    "url": "/events?course=C002",
-   "sessions": [
-    {
-     "date": "2026-12-12",
-     "time": "13:00",
-     "end": "15:00",
-     "left": 6
-    }
-   ]
+   "sessions": []
   },
   {
    "id": "C006",
