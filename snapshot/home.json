@@ -39,6 +39,14 @@
    "left": 5,
    "course": "水晶手串設計體驗課",
    "url": "/events?course=C002"
+  },
+  {
+   "date": "2027-01-13",
+   "time": "13:00",
+   "end": "15:00",
+   "left": 6,
+   "course": "天然石項鍊手作課",
+   "url": "/events?course=C006"
   }
  ],
  "groupbuys": []
