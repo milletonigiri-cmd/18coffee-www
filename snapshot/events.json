@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-17",
- "today": "2026-12-17",
+ "updated": "2026-12-18",
+ "today": "2026-12-18",
  "courses": [
   {
    "id": "C002",
@@ -74,19 +74,13 @@
    "id": "C001",
    "name": "水晶基礎鑑定班",
    "kind": "課程",
-   "intro": "含 4 樣鑑定工具，認識水晶的基礎辨識方法",
+   "intro": "認識水晶的基礎辨識方法（不含鑑定工具）",
    "hours": 5,
    "maxPeople": 10,
-   "price": "每人 NT$3,880",
+   "price": "每人 NT$2,980",
    "img": "https://lh3.googleusercontent.com/d/1m9fhjXmzE9UWe9mcXuJ5I6R9uKkxkQ2p=w640",
    "url": "/events?course=C001",
    "sessions": [
-    {
-     "date": "2026-12-17",
-     "time": "10:00",
-     "end": "15:00",
-     "left": 8
-    },
     {
      "date": "2026-12-25",
      "time": "12:00",
