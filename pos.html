@@ -13,11 +13,81 @@ html,body{margin:0;height:100%;background:#F6EEE3}
 .ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:16px/1.8 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:#7A6150;text-align:center}
 .ld b{display:block;font-size:22px;color:#3C2016}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0}
+.sc{position:fixed;inset:0;z-index:9;background:#1d120d;color:#fff;display:flex;flex-direction:column;font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+.sc[hidden]{display:none}
+.sc h2{margin:0;padding:calc(14px + env(safe-area-inset-top)) 16px 2px;font-size:20px;text-align:center}
+.sc p{margin:0;padding:0 16px 12px;text-align:center;color:#e8dccb;min-height:24px}
+.sc .v{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+.sc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc .mir video{transform:scaleX(-1)}
+.sc .box{position:absolute;left:50%;top:50%;width:min(86%,560px);height:min(56%,300px);transform:translate(-50%,-50%);border:3px solid #C9A46A;border-radius:16px;box-shadow:0 0 0 2000px rgba(0,0,0,.35);pointer-events:none}
+.sc .b{display:flex;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sc button{flex:1;min-height:52px;border:0;border-radius:12px;font:inherit;font-weight:700;background:#EADFCC;color:#3C2016}
 </style>
 </head>
 <body>
 <div class="ld"><div><b>18 Coffee</b>系統載入中…</div></div>
-<iframe id="app" title="18 Coffee 系統登入" allow="local-network-access https://script.google.com; local-network https://script.google.com"></iframe>
+<iframe id="app" title="18 Coffee 系統登入" allow="local-network-access https://script.google.com; local-network https://script.google.com; screen-wake-lock https://script.google.com; autoplay https://script.google.com"></iframe>
+<div class="sc" id="sc" role="dialog" aria-modal="true" aria-labelledby="scT" hidden><h2 id="scT"></h2><p id="scM" role="status"></p><div class="v" id="scV"><video id="scC" playsinline muted></video><div class="box"></div></div><div class="b"><button id="scX">取消，改手動輸入</button><button id="scF">切換鏡頭</button></div></div>
+<script>
+/* 12/28 相機掃碼：POS 是內嵌頁不能開相機，所以由這一頁掃，再把號碼傳回 POS。影像只在這台裝置上辨識，不上傳、不存檔 */
+(function () {
+  var CDN = 'https://cdn.jsdelivr.net/npm/zxing-wasm@3.1.9/dist/', JS = 'sha384-4bgR7L4gLLFj4JAqkIitb1UdvY6YljSWi2e40joYsNNWINRFTKQuWvMBMVIeFOgh', WASM = 'sha384-e1dVFHrX4R8BrSuqYyKC65taezRJ6znlrUR+y30+08/evqUQM6lF441rMNJmrBbu';
+  var KIND = {
+    pay: { t: '掃 LINE Pay 付款碼', m: '請客人打開 LINE Pay 付款碼，對準框內', f: ['Code128', 'QRCode'], ok: /^\d{18}$/, n: 1 },
+    car: { t: '掃手機載具', m: '對準手機條碼載具（/ 開頭那一條）', f: ['Code39Std', 'QRCode', 'Code128'], ok: /^\/[0-9A-Z+\-.]{7}$/, n: 2 }
+  };
+  var el = function (i) { return document.getElementById(i); }, box = el('sc'), vid = el('scC'), cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+  var lib = null, run = 0, stream = null, back = null, face = 'environment', idle = 0, cur = 'pay';
+  try { face = localStorage.getItem('scFace') || face; } catch (e) {}
+  if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return;   // 沒有相機功能就不通知 POS，按鈕不會出現
+  function load() {
+    return lib || (lib = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = CDN + 'iife/reader/index.js'; s.integrity = JS; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    }).then(function () { return fetch(CDN + 'reader/zxing_reader.wasm', { integrity: WASM }); }).then(function (r) { return r.arrayBuffer(); })
+      .then(function (b) { return ZXingWASM.prepareZXingModule({ overrides: { wasmBinary: b }, fireImmediately: true }); }).catch(function (e) { lib = null; throw e; }));
+  }
+  function off() { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; vid.srcObject = null; }
+  function close() { run++; clearTimeout(idle); off(); box.hidden = true; el('app').focus(); }
+  function say(m) { el('scM').textContent = m; }
+  function cam(id) {
+    off();
+    return navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: face, width: { ideal: 1920 }, height: { ideal: 1080 } } }).then(function (s) {
+      if (id !== run) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+      stream = s; vid.srcObject = s; var set = s.getVideoTracks()[0].getSettings(); el('scV').className = 'v' + (set.facingMode === 'user' || (!set.facingMode && face === 'user') ? ' mir' : ''); return vid.play();
+    });
+  }
+  function open(k) {
+    var K = KIND[k], id = ++run, last = '', hit = 0; if (!K) return; cur = k;
+    el('scT').textContent = K.t; say('正在開啟相機…'); box.hidden = false; el('scX').focus();
+    clearTimeout(idle); idle = setTimeout(function () { if (id === run) close(); }, 90000);   // 忘了關就自動關掉相機
+    Promise.all([cam(id), load()]).then(function () { if (id === run) { say(K.m); tick(); } }).catch(function (e) {
+      if (id !== run) return; off(); clearTimeout(idle);
+      say(e && e.name === 'NotAllowedError' ? '相機沒有開啟權限。請在瀏覽器設定允許 www.18coffee.tw 使用相機，或改手動輸入' : e && (e.name === 'NotFoundError' || e.name === 'NotSupportedError' || e.name === 'NotReadableError' || e.name === 'OverconstrainedError') ? '這個鏡頭目前不能用，請切換鏡頭，或改手動輸入' : '掃碼功能載入失敗，請檢查網路，或改手動輸入');
+    });
+    function tick() {
+      if (id !== run) return; var w = vid.videoWidth, h = vid.videoHeight; if (!w || !stream) return setTimeout(tick, 150);
+      var r = Math.min(1, 1280 / Math.max(w, h)); cv.width = Math.round(w * r); cv.height = Math.round(h * r); cx.drawImage(vid, 0, 0, cv.width, cv.height);
+      ZXingWASM.readBarcodes(cx.getImageData(0, 0, cv.width, cv.height), { formats: K.f, tryHarder: true, maxNumberOfSymbols: 6 }).then(function (L) {
+        if (id !== run) return;
+        var c = L.map(function (x) { return x.isValid ? String(x.text).replace(/[\s*]/g, '').toUpperCase() : ''; }).filter(function (x) { return K.ok.test(x); })[0];
+        if (c) { hit = c === last ? hit + 1 : 1; last = c; if (hit >= K.n) { close(); return post({ t: 'lpcode', kind: k, code: c }); } }
+        setTimeout(tick, 80);
+      }, function () { setTimeout(tick, 400); });
+    }
+  }
+  function post(m) { if (back) back.w.postMessage(m, back.o); }
+  el('scX').onclick = close;
+  el('scF').onclick = function () { face = face === 'user' ? 'environment' : 'user'; try { localStorage.setItem('scFace', face); } catch (e) {} if (!box.hidden) open(cur); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && !box.hidden) close(); });
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[\w-]+-script\.googleusercontent\.com$/.test(e.origin) || !e.data || !e.source) return;   // 只聽 POS 內嵌頁
+    if (e.data.t === 'lphello') { back = { w: e.source, o: e.origin }; post({ t: 'lpcam', v: 2 }); }
+    if (e.data.t === 'lpscan') { back = { w: e.source, o: e.origin }; open(e.data.kind || 'pay'); }
+  });
+})();
+</script>
 <script>
 /* 12/10 B1 POS 外框頁：轉到 Apps Script ?page=pos（可帶 t＝LINE 後台登入碼） */
 (function () {
