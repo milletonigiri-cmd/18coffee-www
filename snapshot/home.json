@@ -13,7 +13,7 @@
    "time": "13:00",
    "end": "15:00",
    "left": 6,
-   "course": "水晶手串設計體驗課",
+   "course": "水晶手串設計體驗課2hr",
    "url": "/events?course=C002"
   },
   {
@@ -21,7 +21,7 @@
    "time": "12:00",
    "end": "17:00",
    "left": 10,
-   "course": "水晶基礎鑑定班",
+   "course": "水晶/寶石基礎鑑定課5hr",
    "url": "/events?course=C001"
   },
   {
@@ -37,7 +37,7 @@
    "time": "13:00",
    "end": "15:00",
    "left": 6,
-   "course": "水晶手串設計體驗課",
+   "course": "水晶手串設計體驗課2hr",
    "url": "/events?course=C002"
   },
   {
@@ -45,7 +45,7 @@
    "time": "13:00",
    "end": "15:00",
    "left": 6,
-   "course": "水晶手串設計體驗課",
+   "course": "水晶手串設計體驗課2hr",
    "url": "/events?course=C002"
   }
  ],
